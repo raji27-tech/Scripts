@@ -93,3 +93,15 @@ Required inputs: Account siwtch key & List of Edge hostnames (either paste it or
 - **Property Manager Integration:** Identifies Property Manager configuration name, Property ID, and active Production/Staging version numbers.
 - **Public Domain Mapping:** Resolves customer-facing public CNAMEs (`cnameFrom`) routing traffic to the target Edge Hostname (`cnameTo`).
 - **Reporting & Export:** Formats results in a real-time terminal audit view and exports data directly to `edge_hostname_audit_report.csv`.
+
+
+## Script 8: Origin Characteristics Behavior detector
+This Python audit script connects to the Akamai Property Manager API (PAPI) to identify exposed origin credentials across your Production configurations:
+
+Account-Scoped: Prompts for an Account Switch Key at runtime so the scan runs exclusively against your target customer account.
+
+Production-Only Rule Scan: Iterates through all contracts and groups, inspecting only active Production versions and recursively searching their entire rule trees for the originCharacteristics behavior (skipping properties without it).
+
+Encryption & Credential Audit: Checks whether Encrypted Storage is Enabled (Cloud Access Manager managed) or Disabled (plaintext credentials exposed in JSON).
+
+Actionable CSV Export: Outputs a report listing the Config Name, Prod & Staging Versions, Rule Name & Path, Encryption Status, and any exposed Access Key ID and Secret Access Key values for immediate remediation.
