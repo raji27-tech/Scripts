@@ -105,3 +105,8 @@ Production-Only Rule Scan: Iterates through all contracts and groups, inspecting
 Encryption & Credential Audit: Checks whether Encrypted Storage is Enabled (Cloud Access Manager managed) or Disabled (plaintext credentials exposed in JSON).
 
 Actionable CSV Export: Outputs a report listing the Config Name, Prod & Staging Versions, Rule Name & Path, Encryption Status, and any exposed Access Key ID and Secret Access Key values for immediate remediation.
+
+
+####Script 9: Audit for C2E & E2O PQC 
+This script would fetch details of each property, config version (prod & staging), Property ID, Group, C2E PQC, E2O PQC.
+
